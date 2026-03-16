@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofer Portal - Administrativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- MENU LATERAL -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">Ofer <span class="logo-accent">Portal</span></div>
+                <button class="sidebar-toggle" id="toggleSidebar">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="menu">
+                <button class="menu-item active" data-module="faturamento">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                    <span>Relatório de Faturamento</span>
+                </button>
+
+                <button class="menu-item" data-module="estoque">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M10 3v2M14 3v2M18 3v2M21 5v14a2 2 0 0 1-2 2h-2M15 15H9M15 11H9M15 7H9"></path>
+                    </svg>
+                    <span>Estoque Mínimo</span>
+                </button>
+
+                <button class="menu-item" data-module="cashback">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 0l4.24-4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m5.08 0l4.24 4.24"></path>
+                    </svg>
+                    <span>Cashback Clientes</span>
+                </button>
+
+                <button class="menu-item" data-module="segmento">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="3" cy="12" r="1"></circle>
+                        <circle cx="12" cy="12" r="1"></circle>
+                        <circle cx="21" cy="12" r="1"></circle>
+                        <path d="M4 12h5m3 0h5"></path>
+                    </svg>
+                    <span>Faturamento por Segmento</span>
+                </button>
+
+                <button class="menu-item" id="btnRelatorioAutomatico" style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 8px; border-radius: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M10 3v2M14 3v2M18 3v2"></path>
+                        <path d="M21 3v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V3"></path>
+                        <path d="M15 9l-4 4 4 4"></path>
+                    </svg>
+                    <span>Relatório Automático</span>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="main-wrapper">
+            <!-- HEADER -->
+            <header class="header">
+                <button class="header-toggle" id="toggleSidebarMobile">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+
+                <h1 class="page-title" id="pageTitle">Relatório de Faturamento</h1>
+
+                <div class="header-right">
+                    <button class="notification-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                        </svg>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-profile">
+                        <div class="user-avatar">LF</div>
+                        <span class="user-name">Lucas Frasson</span>
+                        <button class="dropdown-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- CONTEÚDO PRINCIPAL -->
+            <main class="content">
+                <!-- MÓDULO: FATURAMENTO -->
+                <section id="faturamento-module" class="module active">
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Faturamento do Mês</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-value">R$ 125.450,00</div>
+                            <div class="metric-change positive">+12.5%</div>
+                        </div>
+
+                        <div class="metric-card" id="metaCard">
+                            <div class="metric-header">
+                                <span class="metric-label">Faturamento Meta</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="metric-value">R$ 0,00</div>
+                            <div class="metric-change">--</div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Ticket Médio</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-value">R$ 1.245,63</div>
+                            <div class="metric-change positive">+3.8%</div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Crescimento</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 17"></polyline>
+                                    <polyline points="17 6 23 6 23 12"></polyline>
+                                </svg>
+                            </div>
+                            <div class="metric-value">+15.3%</div>
+                            <div class="metric-change positive">vs mês anterior</div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-header-with-filters">
+                            <h2 id="chartTitle">Faturamento Mensal</h2>
+                            <div class="filtros-container">
+                                <div class="filtro-dropdown">
+                                    <button class="filtro-btn" id="btnVendedor">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                            <circle cx="12" cy="7" r="4"></circle>
+                                        </svg>
+                                        Vendedor
+                                    </button>
+                                    <div class="dropdown-menu" id="dropdownVendedor">
+                                        <div class="dropdown-item" data-filter="jonatas">Jonatas</div>
+                                        <div class="dropdown-item" data-filter="rod-romano">Rod Romano</div>
+                                        <div class="dropdown-item" data-filter="rodrigo">Rodrigo</div>
+                                        <div class="dropdown-item" data-filter="joao">João</div>
+                                    </div>
+                                </div>
+
+                                <div class="filtro-dropdown">
+                                    <button class="filtro-btn" id="btnTipo">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                                        </svg>
+                                        Tipo
+                                    </button>
+                                    <div class="dropdown-menu" id="dropdownTipo">
+                                        <div class="dropdown-item" data-filter="mes-a-mes">Faturamento Mês a Mês</div>
+                                        <div class="dropdown-item" data-filter="do-mes">Faturamento Do Mês</div>
+                                        <div class="dropdown-item" data-filter="total">Faturamento Total</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <canvas id="faturamentoChart"></canvas>
+                    </div>
+
+                    <div class="botao-relatorio-automatico">
+                        <button id="btnAbrirRelatorioAutomatico" class="btn-primary" style="width: 100%; margin-bottom: 32px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M10 3v2M14 3v2M18 3v2"></path>
+                                <path d="M21 3v12a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V3"></path>
+                                <path d="M15 9l-4 4 4 4"></path>
+                            </svg>
+                            Acessar Relatório Automático
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Histórico de Faturamentos</h2>
+                            <button class="btn-secondary">Exportar</button>
+                        </div>
+
+                        <div class="table-controls">
+                            <input type="text" placeholder="Buscar por cliente..." class="search-input" id="search-cliente">
+                            <select class="filter-select" id="filter-periodo">
+                                <option value="todos">Todos os períodos</option>
+                                <option value="mes">Este mês</option>
+                                <option value="30dias">Últimos 30 dias</option>
+                                <option value="90dias">Últimos 90 dias</option>
+                            </select>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>DATA</th>
+                                    <th>CLIENTE</th>
+                                    <th>DESCRIÇÃO</th>
+                                    <th>VALOR</th>
+                                    <th>NOTA FISCAL</th>
+                                    <th>AÇÃO</th>
+                                </tr>
+                            </thead>
+                            <tbody id="faturamento-historico-tbody">
+                            </tbody>
+                        </table>
+
+                        <div class="pagination">
+                            <button class="pagination-btn">Anterior</button>
+                            <span>Página 1 de 5</span>
+                            <button class="pagination-btn">Próximo</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MÓDULO: ESTOQUE MÍNIMO -->
+                <section id="estoque-module" class="module">
+                    <div class="module-header">
+                        <h1>Estoque Mínimo</h1>
+                        <p class="module-subtitle">Produtos com estoque abaixo do limite estabelecido</p>
+                    </div>
+
+                    <div class="alert alert-warning">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                        <div>
+                            <strong>Atenção:</strong> 8 produtos com estoque crítico necessitam reabastecimento
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-controls">
+                            <input type="text" placeholder="Buscar produto..." class="search-input">
+                            <select class="filter-select">
+                                <option>Todos os status</option>
+                                <option>Crítico</option>
+                                <option>Baixo</option>
+                                <option>Normal</option>
+                            </select>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Categoria</th>
+                                    <th>Estoque Atual</th>
+                                    <th>Estoque Mínimo</th>
+                                    <th>Status</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="critical">
+                                    <td>Produto A Premium</td>
+                                    <td>Eletrônicos</td>
+                                    <td>2</td>
+                                    <td>15</td>
+                                    <td><span class="badge badge-critical">Crítico</span></td>
+                                    <td><button class="btn-action">Reabastecer</button></td>
+                                </tr>
+                                <tr class="critical">
+                                    <td>Componente XYZ</td>
+                                    <td>Hardware</td>
+                                    <td>5</td>
+                                    <td>20</td>
+                                    <td><span class="badge badge-critical">Crítico</span></td>
+                                    <td><button class="btn-action">Reabastecer</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Material de Consumo</td>
+                                    <td>Suprimentos</td>
+                                    <td>8</td>
+                                    <td>25</td>
+                                    <td><span class="badge badge-warning">Baixo</span></td>
+                                    <td><button class="btn-action">Solicitar</button></td>
+                                </tr>
+                                <tr class="critical">
+                                    <td>Cable HDMI 2.0</td>
+                                    <td>Acessórios</td>
+                                    <td>3</td>
+                                    <td>50</td>
+                                    <td><span class="badge badge-critical">Crítico</span></td>
+                                    <td><button class="btn-action">Reabastecer</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Processador Intel</td>
+                                    <td>Componentes</td>
+                                    <td>12</td>
+                                    <td>30</td>
+                                    <td><span class="badge badge-warning">Baixo</span></td>
+                                    <td><button class="btn-action">Solicitar</button></td>
+                                </tr>
+                                <tr class="critical">
+                                    <td>Monitor 27" 4K</td>
+                                    <td>Periféricos</td>
+                                    <td>1</td>
+                                    <td>10</td>
+                                    <td><span class="badge badge-critical">Crítico</span></td>
+                                    <td><button class="btn-action">Reabastecer</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pagination">
+                            <button class="pagination-btn">Anterior</button>
+                            <span>Página 1 de 2</span>
+                            <button class="pagination-btn">Próximo</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MÓDULO: CASHBACK CLIENTES -->
+                <section id="cashback-module" class="module">
+                    <div class="module-header">
+                        <h1>Cashback Clientes</h1>
+                        <p class="module-subtitle">Gestão de saldos e histórico de créditos</p>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Total Acumulado</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="1"></circle>
+                                    <path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m5.08 0l4.24-4.24M1 12h6m6 0h6M4.22 19.78l4.24-4.24m5.08 0l4.24 4.24"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-value">R$ 18.950,00</div>
+                            <div class="metric-change">Disponível para clientes</div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Resgatado Este Mês</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 17"></polyline>
+                                </svg>
+                            </div>
+                            <div class="metric-value">R$ 2.450,00</div>
+                            <div class="metric-change">12 transações</div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Clientes Ativos</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                    <circle cx="9" cy="7" r="4"></circle>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-value">45</div>
+                            <div class="metric-change">com saldo disponível</div>
+                        </div>
+
+                        <div class="metric-card">
+                            <div class="metric-header">
+                                <span class="metric-label">Taxa Média</span>
+                                <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                            </div>
+                            <div class="metric-value">2.5%</div>
+                            <div class="metric-change">do faturamento</div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider">
+                        <h2>Ranking de Clientes - Maior Cashback</h2>
+                    </div>
+
+                    <div class="ranking-list">
+                        <div class="ranking-item rank-1">
+                            <div class="rank-badge">1º</div>
+                            <div class="rank-info">
+                                <div class="rank-name">Empresa Premium Ltda</div>
+                                <div class="rank-meta">Gerado: R$ 1.850,00 | Saldo: R$ 920,50</div>
+                            </div>
+                            <div class="rank-value">R$ 920,50</div>
+                        </div>
+
+                        <div class="ranking-item rank-2">
+                            <div class="rank-badge">2º</div>
+                            <div class="rank-info">
+                                <div class="rank-name">Comércio Eletrônico XYZ</div>
+                                <div class="rank-meta">Gerado: R$ 1.620,00 | Saldo: R$ 850,00</div>
+                            </div>
+                            <div class="rank-value">R$ 850,00</div>
+                        </div>
+
+                        <div class="ranking-item rank-3">
+                            <div class="rank-badge">3º</div>
+                            <div class="rank-info">
+                                <div class="rank-name">Varejo Express</div>
+                                <div class="rank-meta">Gerado: R$ 1.450,00 | Saldo: R$ 725,00</div>
+                            </div>
+                            <div class="rank-value">R$ 725,00</div>
+                        </div>
+                    </div>
+
+                    <div class="section-divider">
+                        <h2>Histórico de Transações</h2>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-controls">
+                            <input type="text" placeholder="Buscar cliente..." class="search-input">
+                            <select class="filter-select">
+                                <option>Todos os tipo</option>
+                                <option>Crédito</option>
+                                <option>Resgate</option>
+                            </select>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Cliente</th>
+                                    <th>Tipo</th>
+                                    <th>Valor</th>
+                                    <th>Data</th>
+                                    <th>Saldo Após</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Empresa Premium Ltda</td>
+                                    <td><span class="type-credit">Crédito</span></td>
+                                    <td>R$ 185,00</td>
+                                    <td>15/03/2026</td>
+                                    <td>R$ 920,50</td>
+                                    <td><span class="badge badge-success">Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Comércio Eletrônico XYZ</td>
+                                    <td><span class="type-debit">Resgate</span></td>
+                                    <td>R$ 200,00</td>
+                                    <td>14/03/2026</td>
+                                    <td>R$ 850,00</td>
+                                    <td><span class="badge badge-success">Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Varejo Express</td>
+                                    <td><span class="type-credit">Crédito</span></td>
+                                    <td>R$ 145,00</td>
+                                    <td>13/03/2026</td>
+                                    <td>R$ 725,00</td>
+                                    <td><span class="badge badge-success">Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Empresa Premium Ltda</td>
+                                    <td><span class="type-credit">Crédito</span></td>
+                                    <td>R$ 205,50</td>
+                                    <td>12/03/2026</td>
+                                    <td>R$ 735,50</td>
+                                    <td><span class="badge badge-success">Concluído</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Tech Solutions</td>
+                                    <td><span class="type-credit">Crédito</span></td>
+                                    <td>R$ 310,00</td>
+                                    <td>11/03/2026</td>
+                                    <td>R$ 620,00</td>
+                                    <td><span class="badge badge-success">Concluído</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pagination">
+                            <button class="pagination-btn">Anterior</button>
+                            <span>Página 1 de 3</span>
+                            <button class="pagination-btn">Próximo</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- MÓDULO: FATURAMENTO POR SEGMENTO -->
+                <section id="segmento-module" class="module">
+                    <div class="module-header">
+                        <h1>Faturamento por Segmento</h1>
+                        <p class="module-subtitle">Análise de participação de mercado por segmento de clientes</p>
+                    </div>
+
+                    <div class="chart-container">
+                        <h2>Distribuição de Faturamento</h2>
+                        <canvas id="segmentoChart"></canvas>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Análise por Segmento</h2>
+                            <button class="btn-secondary">Exportar Relatório</button>
+                        </div>
+
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Segmento</th>
+                                    <th>Faturamento Total</th>
+                                    <th>% Participação</th>
+                                    <th>Ticket Médio</th>
+                                    <th>Quantidade Vendas</th>
+                                    <th>Crescimento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="segment-name">
+                                            <span class="segment-dot" style="background: #3988dd;"></span>
+                                            Varejo
+                                        </div>
+                                    </td>
+                                    <td>R$ 45.890,00</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 36%;"></div>
+                                        </div>
+                                        36%
+                                    </td>
+                                    <td>R$ 1.145,00</td>
+                                    <td>40</td>
+                                    <td><span class="change positive">+8.5%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="segment-name">
+                                            <span class="segment-dot" style="background: #4BA0F8;"></span>
+                                            Atacado
+                                        </div>
+                                    </td>
+                                    <td>R$ 52.340,00</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 42%; background: #4BA0F8;"></div>
+                                        </div>
+                                        42%
+                                    </td>
+                                    <td>R$ 2.617,00</td>
+                                    <td>20</td>
+                                    <td><span class="change positive">+12.3%</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="segment-name">
+                                            <span class="segment-dot" style="background: #FF6B6B;"></span>
+                                            Corporate
+                                        </div>
+                                    </td>
+                                    <td>R$ 27.220,00</td>
+                                    <td>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill" style="width: 22%; background: #FF6B6B;"></div>
+                                        </div>
+                                        22%
+                                    </td>
+                                    <td>R$ 3.402,50</td>
+                                    <td>8</td>
+                                    <td><span class="change positive">+5.2%</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pagination">
+                            <button class="pagination-btn">Anterior</button>
+                            <span>Página 1 de 1</span>
+                            <button class="pagination-btn">Próximo</button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
